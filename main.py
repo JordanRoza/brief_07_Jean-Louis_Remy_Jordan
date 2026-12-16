@@ -1,5 +1,4 @@
 import sqlite3
-import pandas as pd
 
 from importer import importer
 
@@ -23,5 +22,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-def définition_du_seuil(BASE,)
