@@ -1,6 +1,7 @@
 -- Les tables qui ont une clé étrangère sont supprimées en premier
 DROP TABLE IF EXISTS ips_colleges;
 DROP TABLE IF EXISTS ips_lycees;
+DROP TABLE IF EXISTS etablissements_prioritaires;
 DROP TABLE IF EXISTS etablissements;
 
 CREATE TABLE etablissements (
@@ -11,7 +12,8 @@ CREATE TABLE etablissements (
     code_commune TEXT,
     nom_commune TEXT,
     appartenance_education_prioritaire TEXT,
-    date_ouverture TEXT
+    date_ouverture TEXT,
+    statut TEXT
 );
 
 CREATE TABLE ips_colleges (
@@ -32,4 +34,9 @@ CREATE TABLE ips_lycees (
     ips_national_legt REAL,
     ips_national_lpo REAL,
     ips_national_lp REAL
+);
+
+CREATE TABLE etablissements_prioritaires (
+    uai TEXT PRIMARY KEY REFERENCES etablissements (uai),
+    label TEXT
 );
