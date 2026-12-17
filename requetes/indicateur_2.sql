@@ -1,24 +1,18 @@
--- Responsable : jl
---objectif : part des collèges publics hors éducation prioritaire sous l'IPS national
------ communes (code_commune) d'au moins 3 collèges publics hors éducation prioritaire où la part sous l'IPS national est la plus forte
--- Tables : etablissement prioritaire (une ligne par collège), etablissements (une ligne par UAI)
--- Colonnes : uai, statut (créée à l'étape 6)
-
-SELECT
-    COUNT(*) AS total_colleges,
-    SUM(CASE
-        WHEN i.ips < i.ips_national THEN 1
-        ELSE 0
-    END) AS colleges_sous_ips_national,
-    ROUND(
-        100.0 * SUM(CASE
-            WHEN i.ips < i.ips_national THEN 1
-            ELSE 0
-        END) / COUNT(*), 1
-    ) AS pourcentage
+WITH seuil AS (
+    SELECT MAX(i.ips) AS max_rep
+    FROM ips_colleges AS i
+    JOIN etablissements AS e ON i.uai = e.uai
+    WHERE e.appartenance_education_prioritaire IN ('REP', 'REP+')
+)
+SELECT 
+    e.appartenance_education_prioritaire,
+    COUNT(*) AS nb_colleges,
+    ROUND(AVG(i.ips), 1) AS ips_moyen,
+    MIN(i.ips) AS ips_mini,
+    MAX(i.ips) AS ips_max,
+    COUNT(*) FILTER (WHERE i.ips < seuil.max_rep) AS nb_etab_sous_seuil
 FROM ips_colleges AS i
-JOIN etablissements AS e
-    ON i.uai = e.uai
-WHERE LOWER(e.statut_public_prive) = 'public'
-  AND e.appartenance_education_prioritaire = 'hors éducation prioritaire';
-
+JOIN etablissements AS e ON i.uai = e.uai
+CROSS JOIN seuil
+GROUP BY e.appartenance_education_prioritaire
+ORDER BY nb_colleges ASC
