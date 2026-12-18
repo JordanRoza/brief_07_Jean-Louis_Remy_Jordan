@@ -72,3 +72,26 @@ def generer_graphique(seuil):
     plt.tight_layout()
     plt.savefig(f"figures/distributionips{seuil}.png", dpi=300, bbox_inches="tight")
     plt.show()
+
+
+# Graphique violon
+
+annuaire = pd.read_csv("data/annuaire-rhone.csv")
+ips_colleges = pd.read_csv("data/ips-colleges-rhone.csv")
+
+etablissements = annuaire.rename(
+    columns={"identifiant_de_l_etablissement": "uai"}
+).drop_duplicates("uai")
+colleges = pd.merge(etablissements, ips_colleges, on="uai")
+publics = colleges[colleges["secteur"] == "public"]
+ep = publics[publics["appartenance_education_prioritaire"].notna()]
+hors_ep = publics[publics["appartenance_education_prioritaire"].isna()]
+
+plt.violinplot([ep["ips"], hors_ep["ips"]], showmedians=True)
+plt.axhline(95.6, color="black", linestyle="--", label="Seuil : 95.6")
+plt.xticks([1, 2], ["REP et REP+", "Hors REP"])
+plt.title("IPS des collèges publics du Rhône, 2024-2025")
+plt.ylabel("IPS")
+plt.legend()
+plt.savefig("figures/violon.png")
+plt.show()
