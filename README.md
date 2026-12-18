@@ -97,7 +97,8 @@ Variable : `ips` (`float64`).
 
 ### Graphique
 
-![Distribution des IPS des collèges](figures/distributionips95.6.png)
+![Distribution des IPS des collèges en boite a moustache](figures/distributionips95.6.png)
+![Distribution des IPS des collèges en violon](figures/violon.png)
 
 ---
 
