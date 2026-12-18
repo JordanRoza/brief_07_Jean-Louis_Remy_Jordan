@@ -3,9 +3,6 @@
 -- Tables : etablissement prioritaire (une ligne par collège), etablissements (une ligne par UAI)
 -- Colonne : education_prioritaire (créée à l'étape 6)
 
-
-
-
 SELECT
     e.appartenance_education_prioritaire,
     COUNT(*) AS nb_colleges,
